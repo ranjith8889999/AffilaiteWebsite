@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 class GroqService:
     """Centralized service for Groq API operations"""
     
+    
     def __init__(self):
         """Initialize Groq client with API key"""
         self.api_key = os.environ.get("GROQ_API_KEY")
