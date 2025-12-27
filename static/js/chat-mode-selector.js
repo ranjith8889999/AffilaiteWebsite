@@ -25,7 +25,7 @@ class ChatModeSelector {
         if (mode === 'coupons') {
             this.enableCouponsMode();
         } else if (mode === 'compare') {
-            this.showComingSoonMode();
+            this.enableCompareMode();
         }
     }
 
@@ -58,10 +58,10 @@ class ChatModeSelector {
             conversationForm.style.pointerEvents = 'auto';
         }
 
-        // Hide coming soon message if it exists
-        const comingSoonMsg = document.getElementById('comingSoonMessage');
-        if (comingSoonMsg) {
-            comingSoonMsg.style.display = 'none';
+        // Hide compare message if it exists
+        const compareMsg = document.getElementById('compareMessage');
+        if (compareMsg) {
+            compareMsg.style.display = 'none';
         }
 
         // Show welcome section
@@ -71,81 +71,42 @@ class ChatModeSelector {
         }
     }
 
-    showComingSoonMode() {
-        // Disable search functionality
+    enableCompareMode() {
+        console.log('🔄 Switching to Compare Mode');
+        
+        // Enable search functionality for compare mode
         const searchInput = document.getElementById('dealshubInput');
         const conversationInput = document.getElementById('conversationInput');
         const form = document.getElementById('dealshubForm');
         const conversationForm = document.getElementById('conversationForm');
 
         if (searchInput) {
-            searchInput.disabled = true;
-            searchInput.placeholder = 'Compare feature coming soon...';
-            searchInput.style.opacity = '0.5';
+            searchInput.disabled = false;
+            searchInput.placeholder = 'Search products (e.g., "iPhone 17" or "iPhone 17 vs iPhone 16")...';
+            searchInput.style.opacity = '1';
         }
 
         if (conversationInput) {
-            conversationInput.disabled = true;
-            conversationInput.placeholder = 'Compare feature coming soon...';
-            conversationInput.style.opacity = '0.5';
+            conversationInput.disabled = false;
+            conversationInput.placeholder = 'Search or compare products...';
+            conversationInput.style.opacity = '1';
         }
 
         if (form) {
-            form.style.opacity = '0.5';
-            form.style.pointerEvents = 'none';
+            form.style.opacity = '1';
+            form.style.pointerEvents = 'auto';
         }
 
         if (conversationForm) {
-            conversationForm.style.opacity = '0.5';
-            conversationForm.style.pointerEvents = 'none';
+            conversationForm.style.opacity = '1';
+            conversationForm.style.pointerEvents = 'auto';
         }
 
-        // Show or create coming soon message
-        let comingSoonMsg = document.getElementById('comingSoonMessage');
-        
-        if (!comingSoonMsg) {
-            comingSoonMsg = document.createElement('div');
-            comingSoonMsg.id = 'comingSoonMessage';
-            comingSoonMsg.className = 'coming-soon-message';
-            comingSoonMsg.innerHTML = `
-                <div class="coming-soon-content">
-                    <div class="coming-soon-icon">
-                        <i class="fas fa-rocket"></i>
-                    </div>
-                    <h2>Compare Feature Coming Soon</h2>
-                    <p>We're working hard to bring you the ability to compare prices across multiple platforms like Amazon, Flipkart, and more!</p>
-                    <div class="feature-benefits">
-                        <div class="benefit">
-                            <i class="fas fa-balance-scale"></i>
-                            <span>Side-by-side price comparison</span>
-                        </div>
-                        <div class="benefit">
-                            <i class="fas fa-link"></i>
-                            <span>Direct links to best deals</span>
-                        </div>
-                        <div class="benefit">
-                            <i class="fas fa-star"></i>
-                            <span>Ratings & reviews</span>
-                        </div>
-                    </div>
-                    <p class="coming-soon-message-subtitle">Stay tuned for this exciting feature!</p>
-                </div>
-            `;
-
-            const welcomeState = document.getElementById('welcomeState');
-            if (welcomeState) {
-                welcomeState.parentNode.insertBefore(comingSoonMsg, welcomeState.nextSibling);
-            }
-        }
-
-        // Hide welcome section
+        // Show welcome section
         const welcomeState = document.getElementById('welcomeState');
         if (welcomeState) {
-            welcomeState.style.display = 'none';
+            welcomeState.style.display = 'flex';
         }
-
-        // Show coming soon message
-        comingSoonMsg.style.display = 'flex';
     }
 
     getCurrentMode() {

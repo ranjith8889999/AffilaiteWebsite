@@ -22,3 +22,14 @@ supabase>=2.0.0
 loguru>=0.7.0
 authlib>=1.2.0
 google-generativeai==0.8.5
+playwright==1.40.0
+playwright-stealth==2.0.0
+selenium==4.16.0
+beautifulsoup4==4.12.2
+webdriver-manager==4.0.1
+playwright==1.40.0
+playwright-stealth==2.0.0
+selenium==4.16.0
+beautifulsoup4==4.12.2
+webdriver-manager==4.0.1
+

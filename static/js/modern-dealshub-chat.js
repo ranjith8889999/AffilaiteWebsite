@@ -169,6 +169,14 @@ window.EnhancedDealsHubChat = (function() {
      */
     async function handleMainFormSubmit(e) {
         e.preventDefault();
+        
+        // Skip if in compare mode (handled by product-comparison.js)
+        if (window.chatModeSelector && window.chatModeSelector.getCurrentMode() === 'compare') {
+            console.log('🚫 modern-dealshub-chat: Skipping - compare mode active');
+            return;
+        }
+        
+        console.log('✅ modern-dealshub-chat: Handling main form in coupons mode');
         const query = elements.dealshubInput.value.trim();
         if (!query) return;
         
@@ -180,6 +188,14 @@ window.EnhancedDealsHubChat = (function() {
      */
     async function handleConversationSubmit(e) {
         e.preventDefault();
+        
+        // Skip if in compare mode (handled by product-comparison.js)
+        if (window.chatModeSelector && window.chatModeSelector.getCurrentMode() === 'compare') {
+            console.log('🚫 modern-dealshub-chat: Skipping conversation - compare mode active');
+            return;
+        }
+        
+        console.log('✅ modern-dealshub-chat: Handling conversation form in coupons mode');
         const query = elements.conversationInput.value.trim();
         if (!query) return;
         

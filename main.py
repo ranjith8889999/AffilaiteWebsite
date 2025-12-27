@@ -249,11 +249,13 @@ try:
     from app.controllers.scheduler_controller import router as scheduler_router
     from app.controllers.semantic_chat_controller import router as semantic_chat_router
     from app.controllers.admin_offers_controller import router as admin_offers_router
+    from app.controllers.product_comparison_controller import router as product_comparison_router
     app.include_router(offers_sync_router)
     app.include_router(scheduler_router)
     app.include_router(semantic_chat_router)
     app.include_router(admin_offers_router)
-    print("✅ Sync, scheduler, semantic chat, and admin offers routes loaded successfully")
+    app.include_router(product_comparison_router)
+    print("✅ Sync, scheduler, semantic chat, admin offers, and product comparison routes loaded successfully")
 except ImportError as e:
     print(f"⚠️ Could not load additional routes: {e}")
     print("⚠️ Advanced features may not be available")
