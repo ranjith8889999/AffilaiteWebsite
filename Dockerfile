@@ -8,6 +8,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV ENVIRONMENT=production
 ENV TOKENIZERS_PARALLELISM=false
 
+
 # Set work directory
 WORKDIR /app
 
